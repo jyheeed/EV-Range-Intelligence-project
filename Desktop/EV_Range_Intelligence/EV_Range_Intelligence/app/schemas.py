@@ -89,3 +89,28 @@ class PredictionResponse(BaseModel):
     terrain: str
     climate_load_kw: float
     notes: list[str]
+
+
+class ChatContext(BaseModel):
+    distance: float | None = None
+    duration: float | None = None
+    soc_start: float | None = None
+    ambient_temp: float | None = None
+    cabin_temp: float | None = None
+    drive_style: str | None = None
+    terrain: str | None = None
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, description="User message")
+    conversation_id: str | None = Field(None, description="Optional session ID")
+    context: ChatContext | None = Field(default_factory=ChatContext)
+
+
+class ChatResponse(BaseModel):
+    status: Literal["prediction_ready", "needs_clarification", "error"] = Field(...)
+    reply: str = Field(..., description="Human-readable response")
+    extracted_params: dict = Field(default_factory=dict, description="Extracted parameters from message")
+    prediction: PredictionResponse | None = Field(None, description="Prediction if ready")
+    missing_fields: list[str] = Field(default_factory=list, description="Fields that are missing")
+    clarifying_question: str | None = Field(None, description="Question to ask user if clarification needed")

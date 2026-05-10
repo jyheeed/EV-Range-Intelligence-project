@@ -8,6 +8,8 @@ from app.config import ALLOWED_ORIGINS, APP_NAME, APP_VERSION, STATIC_DIR, VEHIC
 from app.schemas import PredictionResponse, RawFeatureInput, ScenarioInput
 from app.services.feature_builder import build_features_from_scenario
 from app.services.predictor import predict_from_payload
+from app.schemas import ChatRequest, ChatResponse
+from app.services.chatbot_service import handle_chat
 
 app = FastAPI(title=APP_NAME, version=APP_VERSION)
 
@@ -77,6 +79,7 @@ def legacy_predict(payload: dict = Body(...)) -> PredictionResponse:
             )
 
         scenario = ScenarioInput(**payload)
+
         context = build_features_from_scenario(scenario)
         return predict_from_payload(
             context.raw_payload,
@@ -86,4 +89,16 @@ def legacy_predict(payload: dict = Body(...)) -> PredictionResponse:
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+
+@app.post("/api/v1/chat", response_model=ChatResponse)
+def chat(request: ChatRequest) -> ChatResponse:
+    """
+    Intelligent chatbot endpoint that understands natural language trip descriptions.
+
+    Extracts trip parameters from the user message, asks clarifying questions if needed,
+    and returns a prediction when all mandatory fields are available.
+    """
+    return handle_chat(request)
 
