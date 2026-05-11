@@ -1,0 +1,269 @@
+{
+  "available": true,
+  "target": "Energy_per_km",
+  "sample_count": 69,
+  "feature_count": 29,
+  "model_type": "RandomForestRegressor",
+  "mae": 0.01299,
+  "rmse": 0.01632,
+  "r2": 0.50726,
+  "mape": 10.496,
+  "train_rmse": 0.03705,
+  "train_r2": 0.69563,
+  "test_r2": 0.50726,
+  "rmse_gap": 0.02072,
+  "r2_gap": 0.18837,
+  "cv_rmse_mean": 0.04821,
+  "cv_rmse_std": 0.03248,
+  "notes": "Academic prototype trained from the packaged dashboard trip dataset.",
+  "dataset_path": "dashboard/powerbi_trips.csv",
+  "excluded_leakage_columns": [
+    "Energy_per_km",
+    "High_Consumption",
+    "SoC_Drop",
+    "SoC_end",
+    "Distance km",
+    "Trip",
+    "Season",
+    "Date",
+    "Route/Area",
+    "Weather",
+    "Ambient Temperature (Start) C",
+    "Target Cabin Temperature"
+  ],
+  "feature_names": [
+    "Distance",
+    "Velocity_mean",
+    "Velocity_max",
+    "Velocity_std",
+    "Pct_Stationary",
+    "Pct_City",
+    "Pct_Highway",
+    "Pct_Braking",
+    "Pct_Accelerating",
+    "Pct_Regen",
+    "Throttle_mean",
+    "Torque_mean",
+    "Accel_std",
+    "SoC_start",
+    "Battery_Temp_mean",
+    "Battery_Voltage_mean",
+    "Battery_Current_mean",
+    "Power_mean",
+    "Power_min",
+    "Ambient_Temp",
+    "Climate_Power_mean",
+    "Heating_Active_Pct",
+    "AC_Active_Pct",
+    "Temp_Diff_mean",
+    "Cabin_Temp_mean",
+    "Elevation_mean",
+    "Elevation_Change_std",
+    "Elevation_gain",
+    "Duration_min"
+  ],
+  "feature_ranges": {
+    "Distance": {
+      "min": 2.7823,
+      "max": 60.9747
+    },
+    "Velocity_mean": {
+      "min": 20.2164,
+      "max": 93.64541
+    },
+    "Velocity_max": {
+      "min": 49.31,
+      "max": 152.26
+    },
+    "Velocity_std": {
+      "min": 14.41446,
+      "max": 48.97965
+    },
+    "Pct_Stationary": {
+      "min": 0.0,
+      "max": 0.57137
+    },
+    "Pct_City": {
+      "min": 0.10063,
+      "max": 0.9522
+    },
+    "Pct_Highway": {
+      "min": 0.0,
+      "max": 0.758
+    },
+    "Pct_Braking": {
+      "min": 0.02638,
+      "max": 0.19774
+    },
+    "Pct_Accelerating": {
+      "min": 0.04485,
+      "max": 0.23118
+    },
+    "Pct_Regen": {
+      "min": 0.00346,
+      "max": 0.12215
+    },
+    "Throttle_mean": {
+      "min": 6.66207,
+      "max": 38.11359
+    },
+    "Torque_mean": {
+      "min": 5.88603,
+      "max": 19.50986
+    },
+    "Accel_std": {
+      "min": 0.29464,
+      "max": 0.87052
+    },
+    "SoC_start": {
+      "min": 31.5,
+      "max": 88.5
+    },
+    "Battery_Temp_mean": {
+      "min": 2.80811,
+      "max": 30.62315
+    },
+    "Battery_Voltage_mean": {
+      "min": 346.72022,
+      "max": 389.66362
+    },
+    "Battery_Current_mean": {
+      "min": -50.38577,
+      "max": 24.53281
+    },
+    "Power_mean": {
+      "min": -17.78234,
+      "max": 10.18463
+    },
+    "Power_min": {
+      "min": -140.49044,
+      "max": -32.0674
+    },
+    "Ambient_Temp": {
+      "min": -3.2714,
+      "max": 31.12757
+    },
+    "Climate_Power_mean": {
+      "min": 0.04263,
+      "max": 5.94536
+    },
+    "Heating_Active_Pct": {
+      "min": 0.00772,
+      "max": 1.0
+    },
+    "AC_Active_Pct": {
+      "min": 0.0,
+      "max": 0.96809
+    },
+    "Temp_Diff_mean": {
+      "min": -9.22914,
+      "max": 24.3483
+    },
+    "Cabin_Temp_mean": {
+      "min": 16.31546,
+      "max": 33.53974
+    },
+    "Elevation_mean": {
+      "min": 466.79118,
+      "max": 609.82123
+    },
+    "Elevation_Change_std": {
+      "min": 0.0,
+      "max": 0.21719
+    },
+    "Elevation_gain": {
+      "min": 0.0,
+      "max": 183.99
+    },
+    "Duration_min": {
+      "min": 5.90667,
+      "max": 93.50167
+    }
+  },
+  "candidates": [
+    {
+      "model_type": "LinearRegression",
+      "mae": 0.08993,
+      "rmse": 0.21558,
+      "r2": -84.94441,
+      "mape": 64.555,
+      "train_rmse": 0.02499,
+      "train_r2": 0.86148,
+      "test_r2": -84.94441,
+      "rmse_gap": -0.19059,
+      "r2_gap": 85.80589,
+      "cv_rmse_mean": 0.09374,
+      "cv_rmse_std": 0.02836
+    },
+    {
+      "model_type": "Ridge",
+      "mae": 0.06892,
+      "rmse": 0.17673,
+      "r2": -56.75554,
+      "mape": 50.029,
+      "train_rmse": 0.02879,
+      "train_r2": 0.81613,
+      "test_r2": -56.75554,
+      "rmse_gap": -0.14793,
+      "r2_gap": 57.57167,
+      "cv_rmse_mean": 0.07577,
+      "cv_rmse_std": 0.03429
+    },
+    {
+      "model_type": "RandomForestRegressor",
+      "mae": 0.01299,
+      "rmse": 0.01632,
+      "r2": 0.50726,
+      "mape": 10.496,
+      "train_rmse": 0.03705,
+      "train_r2": 0.69563,
+      "test_r2": 0.50726,
+      "rmse_gap": 0.02072,
+      "r2_gap": 0.18837,
+      "cv_rmse_mean": 0.04821,
+      "cv_rmse_std": 0.03248
+    },
+    {
+      "model_type": "ExtraTreesRegressor",
+      "mae": 0.01603,
+      "rmse": 0.01999,
+      "r2": 0.26104,
+      "mape": 13.274,
+      "train_rmse": 0.03434,
+      "train_r2": 0.73841,
+      "test_r2": 0.26104,
+      "rmse_gap": 0.01435,
+      "r2_gap": 0.47737,
+      "cv_rmse_mean": 0.04578,
+      "cv_rmse_std": 0.03482
+    },
+    {
+      "model_type": "GradientBoostingRegressor",
+      "mae": 0.01322,
+      "rmse": 0.01707,
+      "r2": 0.46126,
+      "mape": 10.986,
+      "train_rmse": 0.00044,
+      "train_r2": 0.99996,
+      "test_r2": 0.46126,
+      "rmse_gap": -0.01663,
+      "r2_gap": 0.5387,
+      "cv_rmse_mean": 0.06723,
+      "cv_rmse_std": 0.02891
+    },
+    {
+      "model_type": "HistGradientBoostingRegressor",
+      "mae": 0.01741,
+      "rmse": 0.0199,
+      "r2": 0.26759,
+      "mape": 14.193,
+      "train_rmse": 0.04226,
+      "train_r2": 0.60384,
+      "test_r2": 0.26759,
+      "rmse_gap": 0.02236,
+      "r2_gap": 0.33625,
+      "cv_rmse_mean": 0.0516,
+      "cv_rmse_std": 0.0325
+    }
+  ]
+}

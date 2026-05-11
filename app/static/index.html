@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW i3 — EV Range Intelligence</title>
+  <meta name="theme-color" content="#050c16" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <div class="brand-roundel">
+            <div class="brand-inner"></div>
+          </div>
+        </div>
+        <div>
+          <div class="brand-name">EV Range Intelligence</div>
+          <div class="brand-subtitle">BMW i3 · 60 Ah</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item is-active" data-section="overview">
+          <span class="nav-icon">◎</span> Overview
+        </button>
+        <button class="nav-item" data-section="predictor">
+          <span class="nav-icon">⚡</span> Range Predictor
+        </button>
+        <button class="nav-item" data-section="dashboard">
+          <span class="nav-icon">▦</span> Analytics
+        </button>
+        <button class="nav-item" data-section="chat">
+          <span class="nav-icon">◈</span> Trip Assistant
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-spec">
+          <span class="spec-label">Battery</span>
+          <span class="spec-value">18.8 kWh usable</span>
+        </div>
+        <div class="sidebar-spec">
+          <span class="spec-label">Model</span>
+          <span class="spec-value">Random Forest</span>
+        </div>
+        <div class="sidebar-spec">
+          <span class="spec-label">Dataset</span>
+          <span class="spec-value">69 real trips</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main id="content" class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="topbar-title">
+          <div class="eyebrow">BMW i3 Analytics</div>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="topbar-meta">
+          <div class="status-chip" id="apiStatusChip">Connecting…</div>
+          <div class="vehicle-chip">BMW i3</div>
+        </div>
+      </header>
+
+      <section class="view is-active" id="view-overview">
+        <div class="placeholder">
+          <div>
+            <div class="badge">Loading</div>
+            <p>Starting EV Range Intelligence…</p>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-predictor"></section>
+      <section class="view" id="view-dashboard"></section>
+      <section class="view" id="view-chat"></section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/app.js?v=20260512b"></script>
+</body>
+</html>
