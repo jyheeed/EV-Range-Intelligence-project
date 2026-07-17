@@ -1,0 +1,15 @@
+Django==5.2.4
+channels==4.1.0
+channels-redis==4.2.0
+daphne==4.1.0
+crispy-bootstrap5==2025.6
+django-crispy-forms==2.5
+pillow==11.0.0
+whitenoise==6.5.0
+python-dotenv==1.0.0
+dj-database-url==1.2.0
+
+
+
+
+
